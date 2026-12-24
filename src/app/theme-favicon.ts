@@ -9,7 +9,7 @@ export interface ThemeFaviconColors {
 
 export const BUILT_IN_FAVICON_PALETTE: Readonly<Record<string, ThemeFaviconColors>> = {
   blossom: { accent: '#b83b2b', accentStrong: '#9e2d20', contrast: '#ffffff' },
-  jade: { accent: '#1f6f5b', accentStrong: '#185c4b', contrast: '#ffffff' },
+  jade: { accent: '#285a48', accentStrong: '#1f4739', contrast: '#fffef6' },
   indigo: { accent: '#2b5b84', accentStrong: '#21496b', contrast: '#ffffff' },
   amber: { accent: '#a6621a', accentStrong: '#8c4f12', contrast: '#ffffff' },
   violet: { accent: '#6c4678', accentStrong: '#583563', contrast: '#ffffff' },
