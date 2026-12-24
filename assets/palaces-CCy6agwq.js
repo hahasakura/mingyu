@@ -1,0 +1,1 @@
+import{t as i}from"./compass-BfnHOwlO.js";import{d as o}from"./dayounian-B-jLrIwt.js";function s(a){if(!i.includes(a))throw new Error("基准卦须为八卦之一。");const t=o(a);return i.map((e,n)=>{const r=t.palaceMap[e];return{gua:e,direction:r.direction,degree:n*45,label:r.label,luck:r.luck}})}export{s as b};

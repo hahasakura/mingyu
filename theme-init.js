@@ -1,5 +1,5 @@
 (function () {
-  const injected = {"defaultTheme":"jade","assetOrigin":"","backgrounds":{"light":{"blossom":"#f6f3ec","violet":"#f6f2f8","indigo":"#f1f5f9","jade":"#f1f6f3","amber":"#f8f4ec"},"dark":{}}};
+  const injected = {"defaultTheme":"jade","assetOrigin":"","backgrounds":{"light":{"blossom":"#f6f3ec","violet":"#f6f2f8","indigo":"#f1f5f9","jade":"#faf7ef","amber":"#f8f4ec"},"dark":{}}};
   const config = typeof injected === 'object' ? injected : {
     defaultTheme: 'blossom',
     backgrounds: { light: { blossom: '#f7f4ee' }, dark: { blossom: '#111110' } },

@@ -1,0 +1,1 @@
+import{c as a,d as t}from"./calendar-N9F8-W26.js";function n(i,r,o){return t(i,r,o?.ziHourMode==="split-zi"?"00:00":"23:00",o?.nightZiStemMode)}function e(i,r){return n(a(i),i.hour,r)}export{n as b,e as r};
