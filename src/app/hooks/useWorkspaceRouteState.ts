@@ -14,6 +14,7 @@ import {
 import { isCompatibilityEntry, isRangeEntry, isStandaloneHomeMethod, isUtilityResultMethod, parseWorkspaceLocation, type ParsedWorkspaceLocation } from '../workspace-router';
 import type { WorkspacePreferences } from '../workspace-catalog';
 import { subscribeSavedWorkspacePreferences } from './useWorkspacePreferences';
+import { readWorkspaceLocation } from '../workspace-browser-url';
 
 export function useWorkspaceRouteState(
   preferences: WorkspacePreferences,
@@ -22,7 +23,8 @@ export function useWorkspaceRouteState(
   const initialLocation = React.useMemo<ParsedWorkspaceLocation>(() => {
     const location = typeof window === 'undefined' ? undefined : window.location;
     const history = typeof window === 'undefined' ? undefined : window.history;
-    return parseWorkspaceLocation(location?.pathname ?? '/', location?.search ?? '', preferences, history?.state);
+    const { pathname, search } = readWorkspaceLocation(location);
+    return parseWorkspaceLocation(pathname, search, preferences, history?.state);
   }, []);
 
   const [activeRoute, setActiveRoute] = React.useState<WorkspaceRouteId>(initialLocation.route);

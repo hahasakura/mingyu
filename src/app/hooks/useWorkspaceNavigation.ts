@@ -1,5 +1,6 @@
 import * as React from 'react';
 import { createClientId } from '../../lib/client-id';
+import { readWorkspaceLocation, workspaceBrowserUrl } from '../workspace-browser-url';
 import { type Method } from '../../method-meta';
 import type { FortuneScope } from '../../systems/fortune/types';
 import { getActiveCaseId } from '../../web/workspace/cases-store';
@@ -85,12 +86,13 @@ function writeNavigationHistory(
     id: (replace ? entry?.id : undefined) ?? createClientId(),
     backStack: backStack.slice(), ...(chartMethod && { chartMethod }),
   };
-  if (location.pathname + location.search !== url || anonymousResult) {
+  const target = workspaceBrowserUrl(url);
+  if (readWorkspaceLocation(location).path !== url || anonymousResult) {
     const state = { mingyuNavigation: navigation, ...(anonymousResult ? { mingyuResultEntryId: createClientId() } : {}) };
-    if (replace) history.replaceState(state, '', url);
-    else history.pushState(state, '', url);
+    if (replace) history.replaceState(state, '', target);
+    else history.pushState(state, '', target);
   } else if (!entry || entry.chartMethod !== chartMethod || resetBackStack) {
-    history.replaceState({ ...history.state, mingyuNavigation: { ...navigation, id: entry?.id ?? navigation.id } }, '', url);
+    history.replaceState({ ...history.state, mingyuNavigation: { ...navigation, id: entry?.id ?? navigation.id } }, '', target);
   }
 }
 

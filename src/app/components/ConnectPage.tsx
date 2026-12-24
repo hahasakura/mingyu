@@ -72,6 +72,27 @@ export interface ConnectPageProps {
 }
 
 export function ConnectPage(_props: ConnectPageProps = {}) {
+  if ((import.meta as { env?: { BASE_URL?: string } }).env?.BASE_URL === '/mingyu/') {
+    return (
+      <div className="mx-auto grid w-full max-w-2xl gap-4 pb-10">
+        <PageHeader title="关于命语" />
+        <Card className="grid gap-4 p-5 text-sm leading-7">
+          <p>这里是命语的 GitHub Pages 版本。起卦和排盘在浏览器完成。要用 AI 解读，可以复制提示词给常用助手，或在设置中连接支持浏览器访问的模型。</p>
+          <p>本站未提供内置模型、REST API 和远程 MCP 服务。需要这些功能时，请参考原项目的部署说明。</p>
+          <div className="flex flex-wrap gap-4 underline">
+            <a href="https://github.com/Brhiza/mingyu" rel="noopener noreferrer" target="_blank">原项目 · Brhiza/mingyu</a>
+            <a href="https://github.com/hahasakura/mingyu" rel="noopener noreferrer" target="_blank">本站源码</a>
+            <a href="./notices.txt" rel="noopener noreferrer" target="_blank">许可与资料来源</a>
+            <a href="https://hahasakura.github.io/">个人主页</a>
+          </div>
+        </Card>
+      </div>
+    );
+  }
+  return <ServerConnectPage />;
+}
+
+function ServerConnectPage() {
   const apiOrigin = resolveApiOrigin(typeof window === 'undefined' ? undefined : window.location.origin);
   const origin = apiOrigin === '/' ? '' : apiOrigin;
   const mcpUrl = `${origin}/mcp?mode=router`;

@@ -3,6 +3,7 @@ import { createEmptyAgentSession, loadActiveAgentSessionId, loadAgentSessions, s
 import { getActiveCaseId, type PersonalCase } from '../../web/workspace/cases-store';
 import type { TopDomainId, WorkspaceRouteId } from '../workspace-catalog';
 import { buildWorkspaceUrl } from '../workspace-router';
+import { workspaceBrowserUrl } from '../workspace-browser-url';
 import { resolveInitialActiveSessionId, resolveInitialAgentSessions } from './agent-chat-reconcile';
 import { sendAgentMessage, type RunningTurn } from './agent-chat-turn';
 import { createAgentChatSessionRepository } from './agent-chat-session-repository';
@@ -152,11 +153,12 @@ export function createAgentChatController(initialOptions: AgentChatControllerOpt
 
   const updateUrl = (id?: string) => {
     if (options.activeRoute !== 'chat' || typeof window === 'undefined') return;
-    window.history.replaceState(window.history.state, '', buildWorkspaceUrl({
+    const url = buildWorkspaceUrl({
       route: 'chat',
       domainHint: options.activeDomainHint,
       chatSessionId: id,
-    }));
+    });
+    window.history.replaceState(window.history.state, '', workspaceBrowserUrl(url));
   };
 
   const handleAgentNewChat = () => {

@@ -27,6 +27,10 @@ export async function fetchJsonAssetWithReload<T>(url: string, parse: (response:
 }
 
 export async function fetchParsedJsonAsset<T>(url: string, parse: (response: Response) => Promise<T>, cache?: RequestCache): Promise<T> {
+  const base = (import.meta as { env?: { BASE_URL?: string } }).env?.BASE_URL;
+  if (base && base !== '/' && /^\/(?!\/)/.test(url) && !url.startsWith(base)) {
+    url = base + url.slice(1);
+  }
   const controller = new AbortController();
   let timer: ReturnType<typeof setTimeout> | undefined;
   const deadline = new Promise<never>((_, reject) => {

@@ -11,7 +11,7 @@ function escapeHtmlAttribute(value: string): string {
   return escapeHtmlText(value).replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 }
 
-export function brandConfigHtmlPlugin(configRoot: string, brand: BrandConfig): Plugin {
+export function brandConfigHtmlPlugin(configRoot: string, brand: BrandConfig, pages = false): Plugin {
   const renderThemeInit = () => {
     const tokens = readFileSync(join(configRoot, 'src/styles/tokens.css'), 'utf8');
     const backgrounds: Record<string, Record<string, string>> = { light: {}, dark: {} };
@@ -27,6 +27,17 @@ export function brandConfigHtmlPlugin(configRoot: string, brand: BrandConfig): P
   };
   const renderManifest = (manifestPath: string) => {
     const manifest = JSON.parse(readFileSync(manifestPath, 'utf8')) as Record<string, unknown>;
+    if (pages) {
+      manifest.id = manifest.scope = manifest.start_url = './';
+      const rebaseIcons = (icons: { src: string }[]) => {
+        for (const icon of icons) icon.src = '.' + icon.src;
+      };
+      rebaseIcons(manifest.icons as { src: string }[]);
+      for (const shortcut of manifest.shortcuts as { url: string; icons: { src: string }[] }[]) {
+        shortcut.url = './#' + shortcut.url;
+        rebaseIcons(shortcut.icons);
+      }
+    }
     return JSON.stringify({
       ...manifest,
       name: brand.appFullName,

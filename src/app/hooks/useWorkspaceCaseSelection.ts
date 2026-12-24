@@ -7,6 +7,7 @@ import { toast } from '../../components/ui/toast';
 import { isPersonalChartMethod } from '../../web/workspace/chart-tabs';
 import { loadGlobalRules } from '../../web/web-settings';
 import { loadResultSnapshot } from '../workspace-router';
+import { readWorkspaceLocation, workspaceBrowserUrl } from '../workspace-browser-url';
 import { useHomeFortunePreview } from './useHomeFortunePreview';
 import type { useCasesStore } from './useCasesStore';
 import type { useWorkspaceChat } from './useWorkspaceChat';
@@ -76,7 +77,7 @@ export function useWorkspaceCaseSelection(
         const previousContext = lastResultContextRef.current;
         const previousHistory = window.history.state;
         const entryId = previousHistory?.mingyuResultEntryId;
-        const url = window.location.pathname + window.location.search;
+        const url = readWorkspaceLocation(window.location).path;
         const snapshot = loadResultSnapshot(entryId);
         const previousResult = snapshot?.url === url && snapshot.caseId === previousMeta.caseId ? snapshot : null;
         let committed = false;
@@ -89,7 +90,7 @@ export function useWorkspaceCaseSelection(
             activeResultMetaRef.current = previousMeta;
             lastResultContextRef.current = previousContext;
             if (window.history.state?.mingyuResultEntryId !== entryId) {
-              window.history.replaceState(previousHistory, '', url);
+              window.history.replaceState(previousHistory, '', workspaceBrowserUrl(url));
             }
             // Stop the result callback before it can publish the new URL, snapshot or prompt.
             throw error;
@@ -101,7 +102,7 @@ export function useWorkspaceCaseSelection(
         // A newer open can own the controller even while the URL and selected case still match.
         if (committed || !generation || !resultOpenGeneration.isCurrent(generation) ||
             caseOpen.current !== attempt || activeResultMetaRef.current !== previousMeta ||
-            window.location.pathname + window.location.search !== url ||
+            readWorkspaceLocation(window.location).path !== url ||
             window.history.state?.mingyuResultEntryId !== entryId) return;
 
         const controller = resultControllerRef.current;

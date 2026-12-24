@@ -4,6 +4,12 @@
 
 <h1 align="center">命语 V2 · Mingyu V2</h1>
 
+> **hahasakura 的 GitHub Pages 版本**　[六爻起卦](https://hahasakura.github.io/mingyu/#/divination/liuyao) · [命语首页](https://hahasakura.github.io/mingyu/) · [个人主页](https://hahasakura.github.io/)
+>
+> 本仓库 Fork 自 [Brhiza/mingyu](https://github.com/Brhiza/mingyu)。这个版本适配了 GitHub Pages 的子目录、页面导航和静态资源。初次使用时默认以铜钱起卦。可复制提示词或自行配置支持浏览器请求的 AI 服务，静态站不提供内置模型、后端 API 或远程 MCP。
+>
+> 本地构建请先执行 `pnpm install --frozen-lockfile`，再执行 `pnpm build:pages`，将 `dist/` 的内容发布至 `gh-pages` 分支根目录。原版构建与部署说明保留在下方。[许可与资料来源](https://hahasakura.github.io/mingyu/notices.txt)
+
 <p align="center">
   <strong>观四时之命，译数术之语</strong>
 </p>

@@ -12,6 +12,7 @@
     "dev": "vite --host 127.0.0.1",
     "build": "vite build --config vite.cli.config.ts && vite build",
     "build:web": "vite build",
+    "build:pages": "vite build --mode pages",
     "build:mcp": "vite build --config vite.mcp.config.ts",
     "build:cli": "vite build --config vite.cli.config.ts",
     "build:cli-variant": "node scripts/build-cli-variant.mjs",

@@ -1,6 +1,7 @@
 import * as React from 'react';
 import { methodLabels, type Method } from '../../method-meta';
 import { APP_NAME } from '../../brand-config';
+import { readWorkspaceLocation } from '../workspace-browser-url';
 import { PERSONAL_CHART_TABS } from '../../web/workspace/chart-tabs';
 import { isWebAiConfigured, isWebAiEnabled } from '../../web/web-ai';
 import { useEdgeSwipeBack } from './useEdgeSwipeBack';
@@ -112,7 +113,8 @@ export function useWorkspaceBrowserNavigation(
       navBackStackRef.current = readWorkspaceBackStack(window.history.state);
       closeWorkspacePortalModals();
       const { location, history } = window;
-      const parsed = parseWorkspaceLocation(location.pathname, location.search, preferences, history.state);
+      const { pathname, search } = readWorkspaceLocation(location);
+      const parsed = parseWorkspaceLocation(pathname, search, preferences, history.state);
       const { route, domainHint: domain, divinationMethod, personalChartTab, compatibilityMethod, chatSessionId } = parsed;
       if (divinationMethod) setCurrentDivinationMethod(divinationMethod);
       if (personalChartTab) setPreferredPersonalChartTab(personalChartTab);

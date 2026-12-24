@@ -61,6 +61,11 @@ export const DEFAULT_GLOBAL_RULES: GlobalRulesSettings = Object.fromEntries(
   ]),
 ) as unknown as GlobalRulesSettings;
 
+// The portfolio's 问卦 entry starts with coins. Stored preferences still take priority.
+if ((import.meta as { env?: { BASE_URL?: string } }).env?.BASE_URL === '/mingyu/') {
+  DEFAULT_GLOBAL_RULES.casting.liuyaoDefaultMethod = 'coins';
+}
+
 type OptionItem = { value: string; label: string };
 export type GlobalRuleFieldDescriptor =
   | { kind: 'select'; id: string; group: keyof GlobalRulesSettings; key: string; label: string; options: OptionItem[] }

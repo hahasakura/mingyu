@@ -11,23 +11,27 @@ import { swVersionStampPlugin } from './build/offline-manifest';
 import { zodLocalesPlugin } from './scripts/zod-locales-plugin.mjs';
 import { buildSchoolIdentifiers } from './src/prompt/schools/identifiers';
 import { resolveBrandConfig } from './src/brand-config';
+import { pagesBase, projectPages } from './build/pages';
 
 const rootDir = dirname(fileURLToPath(import.meta.url));
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, rootDir, 'VITE_');
-  const brand = resolveBrandConfig(env);
+  const pages = mode === 'pages';
+  const brand = resolveBrandConfig(pages ? {
+    ...env, VITE_DEFAULT_THEME: env.VITE_DEFAULT_THEME || 'jade', VITE_BUILTIN_AI_ENABLED: 'false',
+  } : env);
   return {
+    base: pages ? pagesBase : '/',
     plugins: [
       zodLocalesPlugin(),
       browserZodPlugin(),
       react(),
       tailwindcss(),
-      brandConfigHtmlPlugin(rootDir, brand),
+      brandConfigHtmlPlugin(rootDir, brand, pages),
       localDevAssetPreviewPlugin(env.VITE_LOCAL_ASSET_DIR),
       ...versionedAssetPlugins(rootDir),
-      aiConnectArtifactsPlugin(rootDir, brand),
-      swVersionStampPlugin(rootDir),
+      ...(pages ? [projectPages(rootDir)] : [aiConnectArtifactsPlugin(rootDir, brand), swVersionStampPlugin(rootDir)]),
     ],
     define: {
       __MINGYU_BROWSER_ASSETS__: 'true',
@@ -38,6 +42,7 @@ export default defineConfig(({ mode }) => {
     },
     worker: { format: 'es', plugins: () => [zodLocalesPlugin({ requireMatch: false }), browserZodPlugin(false)] },
     build: {
+      copyPublicDir: !pages,
       outDir: 'dist',
       manifest: true,
       rollupOptions: { output: { manualChunks: webManualChunks, onlyExplicitManualChunks: true } },

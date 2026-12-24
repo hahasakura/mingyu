@@ -1,5 +1,6 @@
 import * as React from 'react';
 import { isChunkLoadError, triggerSafeChunkReload } from './WorkspaceSkeleton';
+import { workspaceBrowserUrl } from '../workspace-browser-url';
 
 interface WorkspaceErrorBoundaryState {
   hasError: boolean;
@@ -49,13 +50,14 @@ export class WorkspaceErrorBoundary extends React.Component<
   };
 
   private handleGoHome = (): void => {
+    const home = workspaceBrowserUrl('/');
     try {
-      window.history.pushState(null, '', '/');
+      window.history.pushState(null, '', home);
     } catch {
       // ignore history errors
     }
     this.setState(initialState);
-    window.location.href = '/';
+    window.location.href = home;
   };
 
   private handleReload = (): void => {

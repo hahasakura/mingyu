@@ -5,7 +5,9 @@ import { initScrollFadeFallback } from './lib/scroll-fade-fallback';
 
 const isProd = Boolean((import.meta as ImportMeta & { env?: { PROD?: boolean } }).env?.PROD);
 
-initPwaLifecycle({ isProd });
+if ((import.meta as ImportMeta & { env?: { BASE_URL?: string } }).env?.BASE_URL !== '/mingyu/') {
+  initPwaLifecycle({ isProd });
+}
 initScrollFadeFallback();
 
 if (typeof window !== 'undefined') {

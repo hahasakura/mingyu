@@ -7,6 +7,7 @@ import { isPersonalChartMethod } from '../../web/workspace/chart-tabs';
 import type { ResultPageController, ResultPageOptions, ResultPublicationContext, ResultViewState } from '../components/result/result-state';
 import type { WorkspacePreferences } from '../workspace-catalog';
 import { parseWorkspaceLocation, type ParsedWorkspaceLocation } from '../workspace-router';
+import { readWorkspaceLocation, workspaceBrowserUrl } from '../workspace-browser-url';
 import type { useWorkspaceDialogs } from './useWorkspaceDialogs';
 import type { useWorkspaceNavigation } from './useWorkspaceNavigation';
 import type { ReopenResultForCase, useWorkspaceResultState } from './useWorkspaceResultState';
@@ -109,7 +110,7 @@ export function useWorkspaceResults(
 
   const showResultOpenFailure = React.useCallback(() => {
     toast.error('盘面加载失败，请稍后重试。');
-    if (typeof window !== 'undefined' && window.location.pathname.startsWith('/result')) {
+    if (typeof window !== 'undefined' && readWorkspaceLocation(window.location).pathname.startsWith('/result')) {
       navigateToRoute('home', { domain: 'home', historyMode: 'replace' });
     }
   }, [navigateToRoute]);
@@ -178,7 +179,7 @@ export function useWorkspaceResults(
   );
 
   const restoreCurrentResult = (method?: ResultPublicationContext['activeMethod'], viewState?: ResultViewState) => {
-    const { pathname, search } = window.location;
+    const { pathname, search } = readWorkspaceLocation(window.location);
     const parsed = parseWorkspaceLocation(pathname, search, preferences);
     return method === undefined
       ? restoreResultFromLocation(parsed)
@@ -201,9 +202,9 @@ export function useWorkspaceResults(
     if (!didInitialRouteSyncRef.current) {
       didInitialRouteSyncRef.current = true;
       if (typeof window !== 'undefined') {
-        const currentUrl = window.location.pathname + window.location.search;
+        const currentUrl = readWorkspaceLocation(window.location).path;
         if (currentUrl !== initialLocation.canonicalPath) {
-          window.history.replaceState(window.history.state, '', initialLocation.canonicalPath);
+          window.history.replaceState(window.history.state, '', workspaceBrowserUrl(initialLocation.canonicalPath));
         }
       }
       if (initialLocation.route === 'result') {

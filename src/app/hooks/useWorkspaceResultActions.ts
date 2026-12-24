@@ -10,6 +10,7 @@ import { buildCompatibilityRestoreContext, readSavedDivinationResult, type Activ
 import type { CustomOracleRestorePayload } from '../components/divination/CustomOraclePanel';
 import { isCompatibilityChartMethod, isDivinationFormMethod, isPersonalChartMethod, resolveChartEditTarget, type CompatibilityChartTabId } from '../../web/workspace/chart-tabs';
 import { recordLocalRouterMethodChoice } from '../../router-model/local-preferences';
+import { readWorkspaceLocation, workspaceBrowserUrl } from '../workspace-browser-url';
 import type { MethodId as RouterMethodId } from '../../router-model/features';
 import { buildWorkspaceUrl, isRangeEntry, isStandaloneHomeMethod, isUtilityResultMethod, saveResultSnapshot, type ResultMode, type StoredResultSnapshot } from '../workspace-router';
 import type { DivinationCenterMethod } from '../workspace-catalog';
@@ -83,13 +84,11 @@ export function commitWorkspaceResult(
     featureId: meta.featureId,
     resultRef: meta,
   });
-  if (
-    typeof window !== 'undefined' &&
-    activeRoute === 'result' &&
-    window.location.pathname.startsWith('/result') &&
-    window.location.pathname + window.location.search !== nextUrl
-  ) {
-    window.history.replaceState(window.history.state, '', nextUrl);
+  if (typeof window !== 'undefined' && activeRoute === 'result') {
+    const { pathname, path } = readWorkspaceLocation(window.location);
+    if (pathname.startsWith('/result') && path !== nextUrl) {
+      window.history.replaceState(window.history.state, '', workspaceBrowserUrl(nextUrl));
+    }
   }
   const snapshot: CompatibilityResultSnapshot = {
     url: nextUrl,
