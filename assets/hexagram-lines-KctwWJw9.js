@@ -1,0 +1,1 @@
+function i(n){return[3,4,5,0,1,2].map(t=>n[t])}function s(n){return n.slice(3,6).join("")+n.slice(0,3).join("")}function c(n){return[...n.slice(1,4),...n.slice(2,5)]}function a(n,t){const o=[...n];return o[t-1]=1-o[t-1],o}const e=n=>n===7||n===9,r=n=>n===6||n===9;export{r as a,a as b,s as f,e as i,c as m,i as t};

@@ -1,0 +1,1 @@
+function o(e,n="auto"){return n==="zhongzhou"||n==="auto"&&e==="zhongzhou"}function t(e,n,u){return Number(e.isLeap&&(u==="next"||u!=="same"&&e.lunarDay>15))}function s(e,n,u){return(e.lunarMonth-1+t(e,n,u))%12}function a(e,n){return{soulIndex:(e-n+12)%12,bodyIndex:(e+n)%12}}export{s as a,t as r,o as u,a as z};

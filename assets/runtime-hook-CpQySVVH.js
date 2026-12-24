@@ -1,0 +1,1 @@
+let o=null;function s(t){o=t}function u(){return o}let l=null;function a(t){l=t}function d(){return l}function g(t,r){const n=Math.min(t.length,r.length);if(n===0)return 0;let i=0;for(let e=0;e<n;e++)i+=t[e]*r[e];return i}let c=null;function f(t){c=t}function m(){return c}export{d as a,a as b,g as c,m as d,f as e,u as g,s as r};

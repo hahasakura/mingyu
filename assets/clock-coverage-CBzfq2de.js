@@ -1,0 +1,1 @@
+import{D as o}from"./julian-day-DehQtbcL.js";const a=41684,e=61384,c=61756,n=63871,t={startMjd:a,lastObservedMjd:e,dailyEndMjd:c,forecastEndMjd:n},s=d=>new Date((d-40587)*o).toISOString().slice(0,10),j="星历以UTC近似UT1，ΔT按UTC零时分界：USNO历史半年值，"+s(t.startMjd)+"起IERS观测至"+s(t.lastObservedMjd)+"、IERS预报至"+s(t.dailyEndMjd)+"、USNO预报至"+s(t.forecastEndMjd)+"，其后外推，未来闰秒未定。";export{j as f,s as m};

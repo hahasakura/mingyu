@@ -1,0 +1,1 @@
+const t=n=>n.name==="男士"||n.name==="女士";function e(n,o){if(n.row===void 0||o.row===void 0||n.column===void 0||o.column===void 0)return;const r=Math.abs(n.row-o.row),i=Math.abs(n.column-o.column);if(Math.max(r,i)===1)return{rowDistance:r,columnDistance:i,relation:r===0?"横向相邻":i===0?"纵向相邻":"对角相邻"}}export{t as i,e as n};

@@ -1,0 +1,1 @@
+@keyframes cb-tarot-deal{0%{opacity:0;transform:translate(-50%,-44%)scale(.88)}to{opacity:1;transform:translate(-50%,-50%)scale(1)}}@layer components.base{.cb-lenormand-eight>:nth-child(33){grid-column-start:3}}@layer components.responsive{@container (min-width:560px){.cb-tarot-holy-triangle>:first-child{justify-self:center;width:100%;max-width:280px}}}

@@ -1,0 +1,1 @@
+import{r}from"./vendor-react-ByQ6kucM.js";function i(){const e=r.useRef(null),u=r.useCallback(()=>{e.current!==null&&(window.clearTimeout(e.current),e.current=null)},[]);return r.useEffect(()=>u,[u]),{ritualTimerRef:e,clearRitualTimer:u,schedule:(t,l)=>{u(),e.current=window.setTimeout(()=>{e.current=null,t()},l)}}}export{i as u};

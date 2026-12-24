@@ -1,0 +1,1 @@
+import{T as s}from"./tianyi-CoAEcBEC.js";function u(n,o,e){const t=n.guiRenTable===s?"甲羊戊庚牛":"甲戊庚牛羊",r=n.dayNightMode==="sunrise-sunset"?o?.replace(/。$/u,"")??"按当地日出日落分昼夜":"卯至申昼占、酉至寅夜占";return`${t}；${r}${e?`；涉害取法：${e==="meng-zhong-ji"?"孟仲季优先":"深度优先"}`:""}`}export{u as n};

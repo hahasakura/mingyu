@@ -1,0 +1,6 @@
+function s(t,n){const o=new Map;for(const e of t)o.set(n(e),e);return o}function i(t,n){if(n==null)return;const o=typeof n=="string"?n.trim():String(n);return o?`${t}：${o}`:void 0}function c(t){const n=[];for(const[o,e]of t){const r=i(o,e);r&&n.push(r)}return n}function u(t,n="- "){const o=[];for(const e of t)typeof e=="string"&&e.trim()&&o.push(`${n}${e.trim()}`);return o}function f(t){const n=[];for(const o of t){const e=o.lines.filter(r=>typeof r=="string"&&r.length>0);e.length&&n.push(o.title?`【${o.title}】
+${e.join(`
+`)}`:e.join(`
+`))}return n.join(`
+
+`)}function l(t,n){const o=[];for(const e of n)e.when(t)&&o.push(typeof e.produce=="function"?e.produce(t):e.produce);return o}function a(t,n){return t.replace(/\{(\w+)\}/g,(o,e)=>Object.hasOwn(n,e)?String(n[e]):o)}function p(t,n){let o=t;for(const e of n.split(".")){if(o==null||typeof o!="object")return;o=o[e]}return o}function m(t,n){return(t%n+n)%n}function g(t,n){return n.person1==="第一人"&&n.person2==="第二人"?t:t.replace(/第一人|第二人/g,o=>o==="第一人"?n.person1:n.person2)}function h(t){return t==="male"?"男":t==="female"?"女":""}function b(t){return t?{...t,includeClassics:!1}:void 0}export{f as a,a as b,l as c,u as d,i as e,h as f,p as g,s as i,c as k,m,b as r,g as s};

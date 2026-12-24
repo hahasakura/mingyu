@@ -1,0 +1,1 @@
+import{ap as f}from"./index-Chc1qeca.js";function d(e,t,s,i){const o=e.get(t);if(o!==void 0)return o;const r=f(i());if(e.size>=s){const n=e.keys().next();n.done||e.delete(n.value)}return e.set(t,r),r}export{d as r};

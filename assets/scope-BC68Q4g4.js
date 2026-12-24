@@ -1,0 +1,1 @@
+const e={hour:"时干",day:"日干",month:"月干",year:"年干"};function i(n){return typeof n=="string"&&Object.hasOwn(e,n)}function t(n){return n.ganzhi[n.scope??"hour"]}function r(n="hour"){return n==="hour"?"day":n}function a(n,o){return n!==void 0&&o!==void 0&&n<o?"出生前仅作历法参照，阶段编号表示历段重叠，不视为已经行运。":""}export{e as a,t as g,i,a as l,r as q};

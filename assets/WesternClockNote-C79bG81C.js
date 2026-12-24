@@ -1,0 +1,1 @@
+import{j as e}from"./vendor-react-ByQ6kucM.js";import{f as r}from"./clock-coverage-CBzfq2de.js";function o(){return e.jsxs("details",{className:"text-xs text-muted-foreground",children:[e.jsx("summary",{className:"cursor-pointer",children:"星历时标与预报范围"}),e.jsx("p",{children:r})]})}export{o as W};

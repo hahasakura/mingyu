@@ -1,0 +1,1 @@
+function o(u){return!u.isHuaJue&&!u.isHuaMu&&!!u.changeRelations?.includes("回头生")}function t(u){const a=u.changeDirection?[u.changeDirection]:[];for(const s of u.changeRelations??[])(s!=="回头生"||o(u))&&a.push(s);return u.isHuaMu&&a.push("化墓"),u.isHuaJue&&a.push("化绝"),a}export{o as h,t as l};

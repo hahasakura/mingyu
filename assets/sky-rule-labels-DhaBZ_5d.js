@@ -1,0 +1,1 @@
+function s(n){return n==="mean"?"平均月交点":n==="true"?"真月交点":void 0}function u(n,o,t){const e=r=>r==="nv"?"女":"斗";return[n==="split_15"?"闰月十六日起按下月查表":n==="base_month"?"闰月沿本月查表":"",o&&t?"牛宿值日归"+e(o)+"、值年归"+e(t):""].filter(Boolean).join("，")}export{s as l,u as s};

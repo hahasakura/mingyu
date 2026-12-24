@@ -1,0 +1,1 @@
+import{av as a,am as t,ai as o}from"./index-Chc1qeca.js";function r(e){const i=a(t(new Date(e.startTimestamp),e.timezone)).replace("T"," "),n=a(t(new Date(e.endTimestamp),e.timezone)).replace("T"," ");return`[${i}, ${n}) UTC${o(e.timezone)}`}export{r as f};

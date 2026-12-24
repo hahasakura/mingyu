@@ -1,0 +1,1 @@
+function t(e){return e.replace(/[！-～]/g,r=>String.fromCharCode(r.charCodeAt(0)-65248)).replace(/[a-z]/g,r=>r.toUpperCase()).replace(/[\s-]/g,"")}function n(e){return!e||e.length>64?"请输入 1 至 64 位号码。":/[0-9A-Z]/.test(e)?null:"号码中需包含数字或英文字母。"}export{t as n,n as v};

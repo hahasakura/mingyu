@@ -1,0 +1,1 @@
+function i(n,t,d=1500){const o=URL.createObjectURL(n),e=document.createElement("a");e.href=o,e.download=t;try{document.body?.appendChild(e),e.click()}finally{e.remove?.(),(typeof window<"u"&&typeof window.setTimeout=="function"?window.setTimeout.bind(window):setTimeout)(()=>URL.revokeObjectURL(o),d)}}export{i as d};

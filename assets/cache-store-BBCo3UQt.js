@@ -1,0 +1,1 @@
+const o=32,u=Symbol("minglu private natal");function i(t,n,s,r){t.size>=r&&!t.has(n)&&t.delete(t.keys().next().value),t.set(n,s)}async function l(t,n,s,r=16){const e=t.get(n);if(e)return e;const a=await s();return i(t,n,a,r),a}export{u as M,o as a,l as b,i as r};
