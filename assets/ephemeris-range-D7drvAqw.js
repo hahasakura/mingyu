@@ -1,0 +1,1 @@
+import{aF as t}from"./index-E9AUarKv.js";const i=1900,n=2100,c={minYear:i,maxYear:n};function s(e){return Number.isInteger(e)&&e>=i&&e<=n}const o=`${i} 至 ${n} 年`;function m(e){const r=new Date(e);if(!Number.isFinite(r.getTime())||!s(r.getUTCFullYear()))throw t(`印度占星参考时刻须在星历覆盖范围（UTC ${o}）内。`,"referenceTime");return r.toISOString()}export{o as V,s as i,m as n,c as v};

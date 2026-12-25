@@ -1,1 +1,0 @@
-import{j as e}from"./vendor-react-ByQ6kucM.js";import{S as r}from"./date-field-C1micG7P.js";const t=[{value:"auto",label:"自动"},{value:"light",label:"浅色"},{value:"dark",label:"深色"}];function s({value:o,onChange:l}){return e.jsx("div",{role:"group","aria-label":"主题模式",title:"自动模式跟随系统外观",children:e.jsx(r,{size:"sm",value:o,options:t,onChange:l})})}export{s as T};

@@ -1,1 +1,0 @@
-import{af as r,av as c,am as s,ai as m}from"./index-CVyyYQO8.js";function v(t){const a=t.timeStandard==="civil",e=a?t.timeZoneId:void 0,f=e?r(e):void 0,n=a?t.timezone??8:8;return i=>{const o=f?.(i)??n;return`${c(s(new Date(i),o)).replace("T"," ")}（${a?`UTC${m(o)}${e?`，${e}`:""}`:"北京时间"}）`}}export{v as q};

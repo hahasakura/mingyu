@@ -1,1 +1,0 @@
-import{c as s}from"./index-DOoNwrsN.js";import{s as a}from"./school-selection-D6PKRYIw.js";import{f as c}from"./format-DetCga_A.js";function u(r,t,n){if(!t?.length)return"";const o=s[r];return c(a(t).map(e=>{const{label:i}=o[e];return{school:e,label:i,ruleFocus:"",findings:n[e]()}}))}export{u as s};
