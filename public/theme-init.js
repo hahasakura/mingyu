@@ -14,7 +14,18 @@
   let remoteTokens;
   try {
     savedMode = localStorage.getItem('mingyu-theme-mode');
-    const preferences = JSON.parse(localStorage.getItem('mingyu_workspace_preferences_v5'));
+    const key = 'mingyu_workspace_preferences_v5';
+    const preferences = JSON.parse(localStorage.getItem(key));
+    // Apply the journal default once, before the workspace reads saved preferences.
+    const migrated = 'mingyu.pages.journal-default.v1';
+    if (config.defaultTheme === 'jade' && location.pathname.startsWith('/mingyu/') &&
+        !localStorage.getItem(migrated)) {
+      if (preferences?.theme === 'violet') {
+        preferences.theme = config.defaultTheme;
+        localStorage.setItem(key, JSON.stringify(preferences));
+      }
+      localStorage.setItem(migrated, '1');
+    }
     if (isTheme(preferences?.theme)) accent = preferences.theme;
     if (assetOrigin && !Object.hasOwn(backgrounds.light, accent)) {
       const raw = localStorage.getItem('mingyu.remote.manifest.v1:' + assetOrigin);
