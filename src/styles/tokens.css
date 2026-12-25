@@ -220,32 +220,40 @@
 }
 
 :root[data-accent-theme='jade'] {
-  --text-strong: #1a231f;
-  --text-primary: #242f2a;
-  --text-secondary: #3d4842;
-  --text-muted: #5b615b;
-  --text-soft: #858d87;
-  --accent: #285a48;
-  --accent-strong: #1f4739;
-  --accent-hover: #183a2e;
-  --accent-deep: #16362b;
-  --accent-surface-solid: #edf1e8;
-  --accent-contrast: #fffef6;
-  --secondary: #e8a644;
-  --secondary-strong: #b47c25;
-  --secondary-soft: rgb(from var(--secondary) r g b / 0.14);
-  --secondary-soft-strong: rgb(from var(--secondary) r g b / 0.22);
-  --highlight-soft: rgba(235, 202, 132, 0.32);
-  --surface-page: #faf7ef;
-  --surface-page-end: #f1ebdc;
-  --surface-base: #fdfaf3;
-  --surface-base-rgb: 253 250 243;
-  --surface-elevated: rgba(255, 252, 245, 0.97);
-  --surface-elevated-strong: rgba(255, 253, 248, 0.99);
-  --surface-soft-solid: #f5f0e3;
-  --surface-muted-solid: #ede6d7;
-  --border-soft: rgba(71, 56, 32, 0.13);
-  --border-strong: rgba(71, 56, 32, 0.24);
+  --text-strong: #28272a;
+  --text-primary: #28272a;
+  --text-secondary: #575451;
+  --text-muted: #635f5a;
+  --text-soft: #6b655f;
+  --accent: #a43b28;
+  --accent-strong: #28272a;
+  --accent-hover: #84311f;
+  --accent-deep: #983521;
+  --accent-surface-solid: #f6e9e1;
+  --accent-contrast: #faf8f2;
+  --secondary: #855333;
+  --secondary-strong: #714125;
+  --surface-page: #faf8f2;
+  --surface-base: #fffdf9;
+  --surface-soft-solid: #f3efe7;
+  --surface-muted-solid: #ece6dc;
+  --surface-page-end: var(--surface-page);
+  --surface-base-rgb: 255 253 249;
+  --surface-elevated: var(--surface-base);
+  --surface-elevated-strong: var(--surface-base);
+  --surface-overlay: rgb(var(--surface-base-rgb) / .97);
+  --border-soft: #402f221f;
+  --border-strong: #402f2240;
+  --accent-soft: rgb(from var(--accent-deep) r g b / .07);
+  --accent-soft-strong: rgb(from var(--accent-deep) r g b / .15);
+  --highlight-soft: var(--secondary-soft);
+  --state-selected-surface: var(--accent-surface-solid);
+  --state-selected-surface-strong: var(--accent-soft-strong);
+  --state-selected-text: var(--accent-deep);
+  --success-text: var(--secondary-strong);
+  --shadow-card: 0 2px 6px rgb(32 23 16 / .045);
+  --shadow-sm: 0 1px 3px rgb(32 23 16 / .06);
+  background: var(--surface-page);
 }
 
 :root[data-accent-theme='amber'] {
@@ -323,36 +331,59 @@
 :root[data-theme='dark'][data-accent-theme='indigo'] { @apply dark-palette-indigo; }
 
 @utility dark-palette-jade {
-  --text-strong: #fdfaf0;
-  --text-primary: #f6f1e3;
-  --text-secondary: #ddd8c9;
-  --text-muted: #cbcbbb;
-  --text-soft: #9a9c8f;
-  --accent: #9eccaf;
-  --accent-strong: #2f6a52;
-  --accent-hover: #265745;
-  --accent-deep: #b9dfc8;
-  --accent-surface-solid: #26332c;
-  --accent-contrast: #16261e;
-  --secondary: #ccac66;
-  --secondary-strong: #e0c588;
-  --secondary-soft: rgb(from var(--secondary) r g b / 0.18);
-  --secondary-soft-strong: rgb(from var(--secondary) r g b / 0.26);
-  --highlight-soft: rgba(204, 172, 102, 0.32);
-  --surface-page: #202820;
-  --surface-page-end: #1a211b;
-  --surface-base: #2a342e;
-  --surface-base-rgb: 42 52 46;
-  --surface-elevated: rgba(48, 58, 51, 0.96);
-  --surface-elevated-strong: rgba(53, 64, 56, 0.98);
-  --surface-soft-solid: #303a33;
-  --surface-muted-solid: #39463c;
-  --surface-overlay: rgba(26, 32, 27, 0.92);
-  --border-soft: rgba(230, 214, 181, 0.14);
-  --border-strong: rgba(230, 214, 181, 0.24);
+  --text-strong: #eee9df;
+  --text-primary: #eee9df;
+  --text-secondary: #c9c4bd;
+  --text-muted: #bcb6ae;
+  --text-soft: #b3ada5;
+  --accent: #f2a381;
+  --accent-strong: #eee9df;
+  --accent-hover: #f4bd9f;
+  --accent-deep: #f2a381;
+  --accent-surface-solid: #412f2c;
+  --accent-contrast: #1c1c22;
+  --secondary: #e4b787;
+  --secondary-strong: #efc397;
+  --surface-page: #1c1c22;
+  --surface-base: #25262e;
+  --surface-soft-solid: #2d2d36;
+  --surface-muted-solid: #35353f;
+  --surface-page-end: var(--surface-page);
+  --surface-base-rgb: 37 38 46;
+  --surface-elevated: var(--surface-base);
+  --surface-elevated-strong: var(--surface-base);
+  --surface-overlay: rgb(var(--surface-base-rgb) / .97);
+  --border-soft: #f4e5cf24;
+  --border-strong: #f4e5cf4d;
+  --accent-soft: rgb(from var(--accent-deep) r g b / .07);
+  --accent-soft-strong: rgb(from var(--accent-deep) r g b / .15);
+  --highlight-soft: var(--secondary-soft);
+  --state-selected-surface: var(--accent-surface-solid);
+  --state-selected-surface-strong: var(--accent-soft-strong);
+  --state-selected-text: var(--accent-deep);
+  --success-text: var(--secondary-strong);
+  --shadow-card: 0 2px 6px rgb(32 23 16 / .045);
+  --shadow-sm: 0 1px 3px rgb(32 23 16 / .06);
 }
 
-:root[data-theme='dark'][data-accent-theme='jade'] { @apply dark-palette-jade; }
+:root[data-theme='dark'][data-accent-theme='jade'] {
+  --surface-page: #1c1c22;
+  @apply dark-palette-jade;
+}
+
+/* Keep the saved theme key. The seal follows the journal's vermilion stamp. */
+:root[data-accent-theme='jade'] .workspace-brand-seal {
+  background: var(--accent-deep);
+  color: var(--accent-contrast);
+  box-shadow: none;
+}
+:root[data-accent-theme='jade'] :focus-visible {
+  outline-color: var(--accent-deep);
+}
+:root[data-accent-theme='jade'] ::selection {
+  background: var(--secondary-strong);
+  color: var(--accent-contrast);
+}
 
 @utility dark-palette-amber {
   --accent: #dba458;

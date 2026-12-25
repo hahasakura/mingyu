@@ -31,7 +31,7 @@ export const COLOR_THEME_DEFINITIONS: ReadonlyArray<{
   swatches: readonly [string, string, string];
 }> = [
   { id: 'blossom', label: '朱砂', swatches: ['#9e2d20', '#9a7740', '#f7f4ee'] },
-  { id: 'jade', label: '松青', swatches: ['#285a48', '#e8a644', '#faf7ef'] },
+  { id: 'jade', label: '纸墨', swatches: ['#983521', '#28272a', '#faf8f2'] },
   { id: 'indigo', label: '青黛', swatches: ['#21496b', '#5c82a3', '#f1f5f9'] },
   { id: 'amber', label: '琥珀', swatches: ['#8c4f12', '#b5893e', '#f8f4ec'] },
   { id: 'violet', label: '紫檀', swatches: ['#583563', '#8e6d9c', '#f6f2f8'] },
